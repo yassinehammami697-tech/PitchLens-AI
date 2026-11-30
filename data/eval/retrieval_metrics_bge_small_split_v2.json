@@ -1,0 +1,1699 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "query_prefix": "Represent this sentence for searching relevant passages: ",
+  "collection": "football_papers_bge_small_split_v2",
+  "sqlite_db": "data/index/chunks_bge_small_split_v2.db",
+  "chroma_path": "data/chroma_db_bge_small_split_v2",
+  "collection_count": 31349,
+  "question_count": 30,
+  "gold_labels": "One manually assigned gold chunk and its paper per question; chunk-level and paper-level metrics.",
+  "rrf_k": 60,
+  "summary": {
+    "chunk_level": {
+      "dense": {
+        "recall_at_5": 0.7333333333333333,
+        "recall_at_10": 0.8,
+        "mrr": 0.5852889702889702
+      },
+      "bm25": {
+        "recall_at_5": 0.7666666666666667,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.5839766081871345
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.8666666666666667,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.6644444444444445
+      }
+    },
+    "paper_level": {
+      "dense": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9666666666666667,
+        "mrr": 0.8255555555555555
+      },
+      "bm25": {
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.9,
+        "mrr": 0.8608974358974358
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9333333333333333,
+        "mrr": 0.8970779220779221
+      }
+    }
+  },
+  "per_question": [
+    {
+      "id": "q01",
+      "category": "definition",
+      "query": "What does expected goals (xG) summarize for a team’s shots?",
+      "gold_chunk_ids": [
+        "11d2fc78c742f2c5ff87"
+      ],
+      "gold_documents": [
+        "From Expected Goals to Scori_7bb274"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.16666666666666666,
+            "first_gold_rank": 6
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        }
+      }
+    },
+    {
+      "id": "q02",
+      "category": "combined",
+      "query": "If two teams have the same total xG, why might their chances of scoring at least once still differ?",
+      "gold_chunk_ids": [
+        "11d2fc78c742f2c5ff87"
+      ],
+      "gold_documents": [
+        "From Expected Goals to Scori_7bb274"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.14285714285714285,
+            "first_gold_rank": 7
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q03",
+      "category": "definition",
+      "query": "What probability does xG+ reproduce exactly, and what event does it represent?",
+      "gold_chunk_ids": [
+        "eb2c34fa540d57a4c5e2"
+      ],
+      "gold_documents": [
+        "From Expected Goals to Scori_7bb274"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.2,
+            "first_gold_rank": 5
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q04",
+      "category": "combined",
+      "query": "Should xG+ be interpreted as an expected number of goals? Explain what a high value means instead.",
+      "gold_chunk_ids": [
+        "eb2c34fa540d57a4c5e2"
+      ],
+      "gold_documents": [
+        "From Expected Goals to Scori_7bb274"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q05",
+      "category": "name_heavy",
+      "query": "In VAEP, how are the offensive and defensive values of action ai combined?",
+      "gold_chunk_ids": [
+        "4fbf0ef38d34b0e21ffb"
+      ],
+      "gold_documents": [
+        "Actions Speak Louder Than Go_e4e0e7"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q06",
+      "category": "definition",
+      "query": "What does VAEP stand for, and what two components make up an action’s value?",
+      "gold_chunk_ids": [
+        "51e35fb3917bce842943"
+      ],
+      "gold_documents": [
+        "Investigating Fouling Effici_f742c8"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.06666666666666667,
+            "first_gold_rank": 15
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.07692307692307693,
+            "first_gold_rank": 13
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "q07",
+      "category": "methods",
+      "query": "How does the improved passing-network paper use shortest path and closeness centrality to characterize coordination?",
+      "gold_chunk_ids": [
+        "d97b9e08aa094d5785b4"
+      ],
+      "gold_documents": [
+        "An Improved Passing Network _6f5fda"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q08",
+      "category": "definition",
+      "query": "How is pitch control computed across the pitch, and what does a controlled zone mean?",
+      "gold_chunk_ids": [
+        "5b2a9aa2f8ba67c7fd9d"
+      ],
+      "gold_documents": [
+        "Inferring Player Location in_7e4f1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q09",
+      "category": "vague_combined",
+      "query": "Do studies establish a clear workload-to-injury-risk relationship in soccer, and what makes interpretation difficult?",
+      "gold_chunk_ids": [
+        "50a63a258333374e9a09"
+      ],
+      "gold_documents": [
+        "A Systematic Review of the R_3fab69"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.125,
+            "first_gold_rank": 8
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q10",
+      "category": "results",
+      "query": "What changes in team-strength assumptions does the Bayesian in-play football model make, and where does it report improvement?",
+      "gold_chunk_ids": [
+        "d753f6ec03505e3cf4ca"
+      ],
+      "gold_documents": [
+        "A Bayesian In-Play Predictio_3f1c1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.2,
+            "first_gold_rank": 5
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q11",
+      "category": "name_heavy",
+      "query": "For its English Premier League in-play study, which source supplied goal times and which bookmaker supplied live odds?",
+      "gold_chunk_ids": [
+        "92dbe81489f86da674c2"
+      ],
+      "gold_documents": [
+        "A Bayesian In-Play Predictio_3f1c1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q12",
+      "category": "results",
+      "query": "In the Bayesian in-play model’s RPS comparison, after about how many minutes did both in-match models outperform the pre-match model?",
+      "gold_chunk_ids": [
+        "dca43b207dcc7d981cce"
+      ],
+      "gold_documents": [
+        "A Bayesian In-Play Predictio_3f1c1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q13",
+      "category": "definition",
+      "query": "How does the paper distinguish point-spread betting from over-under betting, and what is a push?",
+      "gold_chunk_ids": [
+        "c911389954557c19de66"
+      ],
+      "gold_documents": [
+        "A Bayesian In-Play Predictio_3f1c1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q14",
+      "category": "methods",
+      "query": "How do the authors formulate corner-kick optimization, and which graph and continuous-control methods are combined?",
+      "gold_chunk_ids": [
+        "c7a9e5941215ecf2503d"
+      ],
+      "gold_documents": [
+        "Maximising the Set-Piece Ret_f0f13d"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.07692307692307693,
+            "first_gold_rank": 13
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.125,
+            "first_gold_rank": 8
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.2,
+            "first_gold_rank": 5
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q15",
+      "category": "methods",
+      "query": "Why do player-valuation models need interpretability for recruitment, and what does SHAP explain?",
+      "gold_chunk_ids": [
+        "84ee783ce804c0492e8f"
+      ],
+      "gold_documents": [
+        "Machine Learning for the Pre_803445"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q16",
+      "category": "methods",
+      "query": "What are the sixfold heatmaps and how does 6MapNet use them in its triplet network?",
+      "gold_chunk_ids": [
+        "232100f5973356891cbd"
+      ],
+      "gold_documents": [
+        "6MapNet_ Representing soccer_21b85a"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q17",
+      "category": "table",
+      "query": "In the 6MapNet player-identification results table, which condition has the best Top-10 accuracy and what is its MRR?",
+      "gold_chunk_ids": [
+        "d5941e2788c643f5bfe3"
+      ],
+      "gold_documents": [
+        "6MapNet_ Representing soccer_21b85a"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q18",
+      "category": "table",
+      "query": "In the referee hidden semi-Markov model transition table, what is the estimated probability of moving from State 2 to State 3?",
+      "gold_chunk_ids": [
+        "0aa258dd61c94dec9451"
+      ],
+      "gold_documents": [
+        "A Bayesian Hidden Semi-Marko_e4492c"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q19",
+      "category": "table_name_heavy",
+      "query": "Who won the 2013–14 English Premier League in the Bayesian player-ability paper, and how many points did the team earn?",
+      "gold_chunk_ids": [
+        "48fd320129d37379191c"
+      ],
+      "gold_documents": [
+        "A Bayesian inference approac_54d290"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q20",
+      "category": "table_name_heavy",
+      "query": "In the 2013–14 EPL goal-stopper table, which player is ranked second by the model despite an observed rank of 405?",
+      "gold_chunk_ids": [
+        "b1629b7d2fa70cb1c336"
+      ],
+      "gold_documents": [
+        "A Bayesian inference approac_54d290"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q21",
+      "category": "table_name_heavy",
+      "query": "In the 2013–14 goal-chain table, which Liverpool player is listed first and what is his observed rank?",
+      "gold_chunk_ids": [
+        "94c6b83fd358e35dea92"
+      ],
+      "gold_documents": [
+        "A Bayesian inference approac_54d290"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.05263157894736842,
+            "first_gold_rank": 19
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q22",
+      "category": "table",
+      "query": "In the training-load consensus table, what sample and tracking device are reported for Mendez-Villanueva et al. (2013)?",
+      "gold_chunk_ids": [
+        "44b5b5c0203ca4567d83"
+      ],
+      "gold_documents": [
+        "A Call for Consensus_ A Narr_52850c"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.05555555555555555,
+            "first_gold_rank": 18
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q23",
+      "category": "methods_name_heavy",
+      "query": "How does IGMLP organize football pass-prediction inputs, and what dataset does the paper use?",
+      "gold_chunk_ids": [
+        "a5f0d6b35e0a8dd65886"
+      ],
+      "gold_documents": [
+        "Grouped Feature Representati_7cd5ea"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.2,
+            "first_gold_rank": 5
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q24",
+      "category": "methods",
+      "query": "Why is accurate event annotation difficult in soccer video, and what did early semi-automatic approaches use?",
+      "gold_chunk_ids": [
+        "44bb7453cf3118e92646"
+      ],
+      "gold_documents": [
+        "OpenSTARLab_ Open Approach f_ad0522"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q25",
+      "category": "results",
+      "query": "After a repeated-sprint fatigue protocol, what happened to sprint kinetics and kinematics, and why did the authors recommend individual analysis?",
+      "gold_chunk_ids": [
+        "fa2a488b148599c998d7"
+      ],
+      "gold_documents": [
+        "Effects of Fatigue Induced b_ffc908"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q26",
+      "category": "methods",
+      "query": "Why can acceleration and deceleration raise footballers’ energy cost even when running speed is low, according to the GPS workload discussion?",
+      "gold_chunk_ids": [
+        "3940f808de5688246a6e"
+      ],
+      "gold_documents": [
+        "Comparison of Official and F_88b250"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.5,
+            "first_gold_rank": 2
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q27",
+      "category": "name_heavy",
+      "query": "What kind of off-ball scoring opportunity does Spearman’s tracking-based model estimate, and how can analysts use it?",
+      "gold_chunk_ids": [
+        "89ce226d611929a90c2e"
+      ],
+      "gold_documents": [
+        "Glocal Explanations of Expec_7a1dc1"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.16666666666666666,
+            "first_gold_rank": 6
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.25,
+            "first_gold_rank": 4
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.06666666666666667,
+            "first_gold_rank": 15
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.09090909090909091,
+            "first_gold_rank": 11
+          }
+        }
+      }
+    },
+    {
+      "id": "q28",
+      "category": "methods_results",
+      "query": "In the expected-goalkeeper model study, what was the reported correlation between shot-goal distance and goal proportion?",
+      "gold_chunk_ids": [
+        "434b43742757ea0cd7ef"
+      ],
+      "gold_documents": [
+        "Developing a New Expected Go_ad76f3"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 0.3333333333333333,
+            "first_gold_rank": 3
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q29",
+      "category": "vague_combined",
+      "query": "I want to compare a player’s involvement in the final five actions before a chance. Which paper’s table lists those players, and who tops it?",
+      "gold_chunk_ids": [
+        "94c6b83fd358e35dea92"
+      ],
+      "gold_documents": [
+        "A Bayesian inference approac_54d290"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 1.0,
+            "recall_at_10": 1.0,
+            "rr": 1.0,
+            "first_gold_rank": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "q30",
+      "category": "vague_combined",
+      "query": "I need a citation for a soccer study that combines tracking players with game states to estimate which areas a team can control. What should I retrieve?",
+      "gold_chunk_ids": [
+        "5b2a9aa2f8ba67c7fd9d"
+      ],
+      "gold_documents": [
+        "Inferring Player Location in_7e4f1e"
+      ],
+      "results": {
+        "dense": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 1.0,
+            "rr": 0.1,
+            "first_gold_rank": 10
+          }
+        },
+        "bm25": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          }
+        },
+        "hybrid_rrf": {
+          "chunk_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.0,
+            "first_gold_rank": null
+          },
+          "paper_level": {
+            "recall_at_5": 0.0,
+            "recall_at_10": 0.0,
+            "rr": 0.07142857142857142,
+            "first_gold_rank": 14
+          }
+        }
+      }
+    }
+  ]
+}

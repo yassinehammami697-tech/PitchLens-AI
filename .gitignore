@@ -1,0 +1,31 @@
+# Local Python environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local settings and logs
+.env
+.env.*
+!.env.example
+*.log
+
+# Local research corpus, generated chunks, and vector indexes
+parsed_output/
+Chunking_Part/
+unnecessary_things/
+archive_not_needed_for_app/
+*.pdf
+*.db
+*.db-shm
+*.db-wal
+data/chroma_db*/
+data/embedding_corpora/
+data/clean_chunks/
+web/data/paper_catalog.json
+
+# Keep the question sets and small evaluation reports versionable.
+# Do not ignore data/eval/ or rag/eval/.

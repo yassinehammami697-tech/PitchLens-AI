@@ -1,0 +1,30 @@
+PitchLens paper titles and website update
+Date: 2026-11-28
+
+Paper titles
+------------
+- Found 481 PDFs that match the 481 paper IDs in the current RAG index.
+- Read each PDF's first-page text and checked its title against that page.
+- Used real PDF title metadata when it matched the page. Otherwise used a first-page heading.
+- Corrected several common PDF text extraction errors, such as split letters in "Different" and "Effects".
+- Renamed the PDF files to professional title-based names. Very long filenames are shortened to stay safe on Windows; the website still shows each full title.
+- Kept the existing paper IDs and folder names unchanged so RAG retrieval and source links still match.
+- Updated titles in the active SQLite index, the canonical paper chunks, the split chunks, and extracted paper metadata.
+- Rebuilt the SQLite full-text search table so searches can find the new titles.
+- Saved pre-change SQLite backups next to this report. The full ID-to-title and PDF-path mapping is in web/data/paper_catalog.json.
+
+Website
+-------
+- Added a searchable paper library with title search, paper passage counts, and an "Open PDF" link.
+- Kept the AI assistant page and added a paper-to-assistant action that prepares a summary question.
+- Answer source cards now use the full paper title and can open the matching PDF.
+- The FastAPI server serves the website and local paper/PDF endpoints. It continues to use the existing RAG retrieval and Ollama Gemma answer code.
+- No packages or models were downloaded for this work.
+
+Checks completed
+----------------
+- All 481 catalog IDs match the 481 indexed document IDs.
+- All 481 catalog PDF paths exist.
+- Full-title metadata is synchronized in the canonical and split chunk files.
+- The local website, title search, PDF endpoint, and browser library view responded successfully.
+- A new Gemma answer was not generated during this website update, to avoid loading the 4B model and using nearly all available PC memory.

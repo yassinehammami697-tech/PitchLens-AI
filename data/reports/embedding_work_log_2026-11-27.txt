@@ -1,0 +1,47 @@
+FOOTBALL RAG EMBEDDING WORK LOG
+Date: 27 November 2026
+Work period: Continued work from about 3:36 pm to 5:00 pm Tunis time. Some setup was already in progress before the extended work period.
+Project folder: local project root
+
+GOAL
+Split long football paper passages for BGE-small, keep links to the original text, build a separate index, compare search quality, and leave the project in a clear state.
+
+WHAT I DID
+- Kept the old SQLite and Chroma indexes in their original folders as a baseline.
+- Built a separate split v2 corpus: 16,743 original passages became 31,349 searchable pieces. 9,694 original passages were split.
+- Kept every BGE-small input at or below 450 tokens. Nearby pieces repeat about 50 tokens and store the parent ID, part number, and source text ranges.
+- Checked every piece against its original source range. There were zero text-slice errors, zero gaps between linked parts, and zero inputs over 450 tokens.
+- Built the v2 SQLite keyword index and 31,349-vector Chroma index. Each vector has 384 numbers.
+- Made nearby passage parts appear together in search results. The app shows the part number and when a passage was added as nearby context.
+- Added clear split-table headings to keyword search only. The text shown and cited stays the original source text.
+- Set the app and evaluation command to use split v2 by default. The old index can still be selected with the RAG_SQLITE_DB, RAG_CHROMA_PATH, and RAG_CHROMA_COLLECTION settings.
+- Saved the split profile, evaluation results, and comparison under data/index and data/eval. This work log is in data/reports.
+
+SEARCH RESULTS
+The old index and split v2 were compared on the same 30 hand-labeled questions.
+- Hybrid chunk Recall@5 and Recall@10: both indexes scored 0.867 and 0.867.
+- Hybrid chunk MRR: old 0.671; split v2 0.664.
+- Hybrid paper Recall@5 and Recall@10: both indexes scored 0.933 and 0.933.
+- Hybrid paper MRR: old 0.896; split v2 0.897.
+These scores are close. The set has only 30 questions, so it cannot prove which index will be better for every real question. I chose split v2 as the app default because it represents long passages without going over BGE-small's input limit. The old index remains available for comparison.
+
+PROBLEMS AND HOW I FIXED THEM
+- An early split tried to stop at every newline and created too many tiny pieces. I changed it to use a safe sentence or line ending only when the piece is nearly full; otherwise it uses a tokenizer boundary.
+- Some titles, sections, formulas, and table headings were too long. I capped the title and section text used for embeddings, kept the full metadata, and set a limit for copied table headings.
+- The first table-heading check treated some formulas and number rows as headings. I marked that first index as an experiment, made the heading check stricter, and built v2 separately. V2 has 2,513 pieces with a clear copied table heading.
+- The first v2 corpus run wrote the piece files but failed while saving its manifest because relative paths were used. I changed the script to resolve paths and ran it again; the manifest was saved.
+- Chroma rejected a later metadata edit because its distance setting cannot be changed after collection creation. I removed that edit. The index remained valid, and the full settings are recorded in a separate JSON manifest.
+- Neighbor lookup opened SQLite many times during evaluation. I changed it to load sibling parts in batches, which reduced repeated database work.
+- A trial that grouped all parts as one RRF result lowered Recall@5. I kept the better per-piece ranking and retained the neighboring-piece context feature.
+
+PC AND MODEL NOTES
+- Used BAAI/bge-small-en-v1.5 from the local model cache. Model downloads were disabled during index building.
+- Used the RTX 2050 with a batch size of 16. During the build, I observed about 710 MB of 4 GB GPU memory in use and 71 C. The build finished without a GPU memory error.
+- The C: drive had about 14 GB free after the build.
+
+LIMITS AND NEXT STEP
+- This work checked retrieval, not a full Streamlit and Ollama answer-generation session.
+- The 30-question set is small. Add more real football research questions and check the generated answers before making any further retrieval changes.
+- BGE-base remains a later comparison. BGE-small split v2 is the current working choice for this PC.
+
+Final status: work and report complete at 5:00 pm Tunis time. Model downloads are disabled for indexing and search.

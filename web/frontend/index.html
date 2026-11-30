@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#081726" />
+    <meta name="description" content="A local football research assistant grounded in your indexed papers." />
+    <title>PitchLens | Football Research Copilot</title>
+    <link rel="stylesheet" href="/assets/styles.css?v=light-readability-2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="PitchLens home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>PitchLens</span>
+        </a>
+
+        <div class="sidebar-label">Workspace</div>
+        <a class="nav-item active" id="assistant-link" href="#assistant" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">✦</span> Ask the research
+        </a>
+        <a class="nav-item" id="library-link" href="#library"><span class="nav-icon" aria-hidden="true">▤</span> Knowledge library</a>
+        <a class="nav-item" href="#topics"><span class="nav-icon" aria-hidden="true">◎</span> Topics</a>
+
+        <div class="sidebar-label recent-label">Recent questions</div>
+        <div id="recent-questions" class="recent-list" aria-live="polite">
+          <span class="recent-empty">Your recent questions will appear here.</span>
+        </div>
+
+        <div class="privacy-card">
+          <div class="privacy-title"><span class="status-dot"></span> Local research demo</div>
+          <p>Your papers and questions stay on this PC.</p>
+        </div>
+      </aside>
+
+      <main class="main-area" id="home">
+        <header class="topbar">
+          <div class="breadcrumb">Football knowledge <span>/</span> AI assistant</div>
+          <nav class="top-nav" aria-label="Main pages">
+            <a id="top-assistant-link" class="top-nav-link active" href="#assistant">Assistant</a>
+            <a id="top-library-link" class="top-nav-link" href="#library">Paper library <span>481</span></a>
+          </nav>
+          <div class="model-pill"><span class="status-dot" id="model-dot"></span><span id="model-status">Checking local model…</span></div>
+        </header>
+
+        <section class="page-view" id="assistant-view">
+        <div class="content-grid">
+          <section class="conversation-column" aria-label="Football research chat">
+            <section class="welcome-card">
+              <div class="welcome-copy">
+                <div class="eyebrow">Football research, made easy</div>
+                <h1>Understand the game beyond the score.</h1>
+                <p>Ask a question and get an answer grounded in your football papers.</p>
+              </div>
+              <div class="pitch-mark" aria-hidden="true"><span></span></div>
+            </section>
+
+            <section class="suggestion-row" aria-label="Suggested questions">
+              <span class="suggestion-title">Try asking</span>
+              <button class="suggestion-chip" type="button">What is gegenpressing?</button>
+              <button class="suggestion-chip" type="button">How do teams beat a high press?</button>
+              <button class="suggestion-chip" type="button">Explain expected goals</button>
+            </section>
+
+            <section id="conversation" class="conversation" aria-live="polite" aria-label="Conversation">
+              <div class="empty-state" id="empty-state">
+                <span class="empty-orb" aria-hidden="true">✦</span>
+                <h2>Ask your football papers</h2>
+                <p>Answers are written from your local research library and include source citations.</p>
+              </div>
+            </section>
+
+            <form id="chat-form" class="composer">
+              <label class="sr-only" for="question-input">Ask a football research question</label>
+              <textarea id="question-input" rows="1" maxlength="1000" placeholder="Ask a question about football…" required></textarea>
+              <button class="send-button" type="submit" aria-label="Send question">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5.2 16-3.1-6.7L4 12Zm7.7 1.3L20 4" /></svg>
+              </button>
+              <div class="composer-hint">Answers use your selected research papers.</div>
+            </form>
+            <p class="trust-note">AI can make mistakes. Check the cited paper for important details.</p>
+          </section>
+
+          <aside class="right-rail">
+            <section class="rail-card" id="library-overview">
+              <div class="rail-heading">
+                <div><h2>Your football library</h2><p id="library-count">Loading indexed papers…</p></div>
+                <span class="rail-count" id="library-total">—</span>
+              </div>
+              <div id="paper-list" class="paper-list">
+                <div class="paper-skeleton"></div>
+                <div class="paper-skeleton"></div>
+                <div class="paper-skeleton"></div>
+              </div>
+
+              <div class="rail-divider"></div>
+              <div id="topics" class="topic-section">
+                <h3>Popular topics</h3>
+                <button class="topic-chip" type="button"><span class="topic-dot lime"></span> Pressing &amp; counter-pressing</button>
+                <button class="topic-chip" type="button"><span class="topic-dot blue"></span> Formations &amp; team shape</button>
+                <button class="topic-chip" type="button"><span class="topic-dot purple"></span> Attacking patterns</button>
+              </div>
+              <div class="local-badge"><strong>Local &amp; private</strong><span>Made for football research</span></div>
+            </section>
+          </aside>
+        </div>
+        </section>
+
+        <section class="page-view library-view" id="library-view" hidden>
+          <div class="library-hero">
+            <div class="eyebrow">The local research collection</div>
+            <h1>Every paper has a place.</h1>
+            <p>Search the football research library. Open any paper, then ask PitchLens to explain what it says.</p>
+            <div class="library-stat"><span id="catalog-count">481</span><span>papers indexed for research</span></div>
+          </div>
+          <div class="library-toolbar">
+            <div>
+              <div class="section-kicker">Explore the archive</div>
+              <h2>Research papers</h2>
+            </div>
+            <label class="library-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="library-search" type="search" placeholder="Search titles…" autocomplete="off" />
+              <kbd>⌕</kbd>
+            </label>
+          </div>
+          <div class="library-results-line"><span id="library-results-label">Loading papers…</span><span>Stored on this computer</span></div>
+          <div id="library-grid" class="library-grid" aria-live="polite"></div>
+          <button id="load-more" class="load-more" type="button" hidden>Load more papers</button>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>

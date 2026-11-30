@@ -1,0 +1,131 @@
+{
+  "created_date": "2026-11-27",
+  "question_file": "rag/eval/questions_extended.jsonl",
+  "question_count": 50,
+  "question_mix": "Original 30 checked questions plus 20 additional questions linked to passages in the local paper corpus.",
+  "note": "All new gold passage IDs were checked in the source chunk and validated in both SQLite and Chroma before evaluation. This is still a small set and was written by the project team, so review it as it grows.",
+  "baseline_report": "data/eval/retrieval_metrics_bge_small_baseline_extended.json",
+  "split_v2_report": "data/eval/retrieval_metrics_bge_small_split_v2_extended.json",
+  "baseline": {
+    "chunk_level": {
+      "dense": {
+        "recall_at_5": 0.68,
+        "recall_at_10": 0.84,
+        "mrr": 0.6007669552669552
+      },
+      "bm25": {
+        "recall_at_5": 0.78,
+        "recall_at_10": 0.86,
+        "mrr": 0.5993758685758686
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.86,
+        "recall_at_10": 0.86,
+        "mrr": 0.6994444444444444
+      }
+    },
+    "paper_level": {
+      "dense": {
+        "recall_at_5": 0.94,
+        "recall_at_10": 0.96,
+        "mrr": 0.8638888888888888
+      },
+      "bm25": {
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.94,
+        "mrr": 0.8531173271173271
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.96,
+        "recall_at_10": 0.96,
+        "mrr": 0.924345238095238
+      }
+    }
+  },
+  "split_v2": {
+    "chunk_level": {
+      "dense": {
+        "recall_at_5": 0.7,
+        "recall_at_10": 0.82,
+        "mrr": 0.5710940170940171
+      },
+      "bm25": {
+        "recall_at_5": 0.78,
+        "recall_at_10": 0.86,
+        "mrr": 0.6415923141186299
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.86,
+        "recall_at_10": 0.86,
+        "mrr": 0.662
+      }
+    },
+    "paper_level": {
+      "dense": {
+        "recall_at_5": 0.94,
+        "recall_at_10": 0.96,
+        "mrr": 0.8553333333333333
+      },
+      "bm25": {
+        "recall_at_5": 0.92,
+        "recall_at_10": 0.94,
+        "mrr": 0.8987606837606837
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.96,
+        "recall_at_10": 0.96,
+        "mrr": 0.9282467532467532
+      }
+    }
+  },
+  "hybrid_chunk_delta_split_minus_baseline": {
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "mrr": -0.037444
+  },
+  "hybrid_paper_delta_split_minus_baseline": {
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "mrr": 0.003902
+  },
+  "interpretation": "Top-5 and top-10 recall are the same for both indexes. The old index ranks the exact gold passage higher on average, while split v2 ranks the correct paper slightly higher on average. More questions and answer checks are needed before changing retrieval settings.",
+  "new_20_question_subset": {
+    "questions": 20,
+    "gold_passages_from_split_parents": 11,
+    "baseline_hybrid_chunk": {
+      "recall_at_5": 0.85,
+      "recall_at_10": 0.85,
+      "mrr": 0.7416666666666667
+    },
+    "split_v2_hybrid_chunk": {
+      "recall_at_5": 0.85,
+      "recall_at_10": 0.85,
+      "mrr": 0.6583333333333333
+    },
+    "baseline_hybrid_paper": {
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.9666666666666666
+    },
+    "split_v2_hybrid_paper": {
+      "recall_at_5": 1.0,
+      "recall_at_10": 1.0,
+      "mrr": 0.975
+    },
+    "note": "Paper recall was 1.0 at both cutoffs for this subset. Exact passage recall was 0.85 at both cutoffs for both indexes."
+  },
+  "per_question_rank_change_counts": {
+    "chunk_level": {
+      "split_better_or_found": 4,
+      "split_worse_or_lost": 9,
+      "same_rank": 31,
+      "both_not_found_within_top_30": 6
+    },
+    "paper_level": {
+      "split_better_or_found": 4,
+      "split_worse_or_lost": 1,
+      "same_rank": 45,
+      "both_not_found_within_top_30": 0
+    }
+  }
+}

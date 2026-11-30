@@ -1,0 +1,92 @@
+{
+  "created_date": "2026-11-27",
+  "questions": 30,
+  "note": "Same hand-labeled questions and same retrieval settings. This small set gives an early comparison, not a guarantee for all questions.",
+  "baseline_report": "data/eval/retrieval_metrics_bge_small_baseline_final.json",
+  "split_v2_report": "data/eval/retrieval_metrics_bge_small_split_v2.json",
+  "baseline": {
+    "chunk_level": {
+      "dense": {
+        "recall_at_5": 0.7,
+        "recall_at_10": 0.8,
+        "mrr": 0.6124025974025974
+      },
+      "bm25": {
+        "recall_at_5": 0.8,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.5693443963443964
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.8666666666666667,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.6712962962962963
+      }
+    },
+    "paper_level": {
+      "dense": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9666666666666667,
+        "mrr": 0.8398148148148148
+      },
+      "bm25": {
+        "recall_at_5": 0.8666666666666667,
+        "recall_at_10": 0.9333333333333333,
+        "mrr": 0.8454985754985755
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9333333333333333,
+        "mrr": 0.8961309523809524
+      }
+    }
+  },
+  "split_v2": {
+    "chunk_level": {
+      "dense": {
+        "recall_at_5": 0.7333333333333333,
+        "recall_at_10": 0.8,
+        "mrr": 0.5852889702889702
+      },
+      "bm25": {
+        "recall_at_5": 0.7666666666666667,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.5839766081871345
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.8666666666666667,
+        "recall_at_10": 0.8666666666666667,
+        "mrr": 0.6644444444444445
+      }
+    },
+    "paper_level": {
+      "dense": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9666666666666667,
+        "mrr": 0.8255555555555555
+      },
+      "bm25": {
+        "recall_at_5": 0.9,
+        "recall_at_10": 0.9,
+        "mrr": 0.8608974358974358
+      },
+      "hybrid_rrf": {
+        "recall_at_5": 0.9333333333333333,
+        "recall_at_10": 0.9333333333333333,
+        "mrr": 0.8970779220779221
+      }
+    }
+  },
+  "hybrid_chunk_delta_v2_minus_baseline": {
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "mrr": -0.006852
+  },
+  "hybrid_paper_delta_v2_minus_baseline": {
+    "recall_at_5": 0.0,
+    "recall_at_10": 0.0,
+    "mrr": 0.000947
+  },
+  "first_split_trial_report": "data/eval/retrieval_metrics_bge_small_split_v1.json",
+  "first_split_trial_chunk_mrr": 0.6377777777777778,
+  "decision": "Use split v2 as the app default. It removes long-input truncation while scoring close to the old index on this small set. Keep the old index available as a baseline."
+}

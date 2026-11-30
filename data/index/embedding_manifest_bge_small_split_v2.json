@@ -1,0 +1,89 @@
+{
+  "manifest_created_date": "2026-11-27",
+  "status": "Current app default; the original BGE-small index remains available as a baseline.",
+  "purpose": "Describe the split BGE-small index for football paper search.",
+  "corpus": {
+    "version": "paper-chunks-2026-10-15-v1",
+    "source": "data/clean_chunks/",
+    "original_chunks": 16743,
+    "papers": 481,
+    "pieces": 31349,
+    "original_chunks_split": 9694,
+    "largest_parts_for_one_original_chunk": 25,
+    "statsbomb_included": false
+  },
+  "model": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "license": "MIT",
+    "dimension": 384,
+    "revision_observed_in_local_cache": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "max_sequence_length": 512
+  },
+  "split": {
+    "target_tokens_including_title_section_and_special_tokens": 450,
+    "overlap_target_tokens": 50,
+    "maximum_observed_tokens": 450,
+    "title_section_context_limit_tokens": 80,
+    "repeated_table_header_limit_tokens": 80,
+    "parent_fields": [
+      "parent_chunk_id",
+      "part_index",
+      "part_count"
+    ],
+    "source_ranges": [
+      "source_char_start",
+      "source_char_end",
+      "source_token_start",
+      "source_token_end"
+    ],
+    "table_handling": "Only a clear column-name row is repeated in a later piece. It is capped at 80 BGE tokens. FTS5 can search that header; displayed text remains the exact original source slice."
+  },
+  "verification": {
+    "sqlite_rows": 31349,
+    "chroma_vectors": 31349,
+    "vector_dimension": 384,
+    "distinct_original_chunks": 16743,
+    "raw_text_slice_mismatches": 0,
+    "part_range_gaps": 0,
+    "embedding_inputs_over_450_tokens": 0,
+    "pieces_with_repeated_table_header": 2513,
+    "sample_search": "A corner-kick question returned linked neighboring pieces in order with overlapping source ranges.",
+    "table_keyword_search": "A column heading word found a later table piece through FTS5."
+  },
+  "vector_store": {
+    "type": "Chroma persistent local collection",
+    "path": "data/chroma_db_bge_small_split_v2/",
+    "collection": "football_papers_bge_small_split_v2",
+    "vectors": 31349,
+    "dimension": 384,
+    "similarity": "cosine"
+  },
+  "sqlite_store": "data/index/chunks_bge_small_split_v2.db",
+  "retrieval_evaluation": {
+    "questions": 50,
+    "questions_file": "rag/eval/questions_extended.jsonl",
+    "report": "data/eval/retrieval_metrics_bge_small_split_v2_extended.json",
+    "comparison": "data/eval/retrieval_comparison_bge_small_extended.json",
+    "initial_30_question_report": "data/eval/retrieval_metrics_bge_small_split_v2.json",
+    "hybrid_chunk_recall_at_5": 0.88,
+    "hybrid_chunk_recall_at_10": 0.88,
+    "hybrid_chunk_mrr": 0.666,
+    "hybrid_paper_mrr": 0.9282467532467532,
+    "baseline_chunk_mrr": 0.703,
+    "baseline_paper_mrr": 0.924345238095238,
+    "note": "The old index ranks the exact target passage higher on average; split v2 ranks the right paper slightly higher. The set is still small.",
+    "new_questions": 20,
+    "new_gold_passages_from_split_parents": 11,
+    "extended_comparison": "data/eval/retrieval_comparison_bge_small_extended.json",
+    "max_passages_per_paper": 5,
+    "three_passage_report": "data/eval/retrieval_metrics_bge_small_split_v2_max3.json"
+  },
+  "table_review_flagged_pieces": 3068,
+  "known_limits": [
+    "The evaluation has 50 checked questions and is still small.",
+    "With the five-passage-per-paper setting, split v2 has slightly higher hybrid Recall@5 (0.88 vs 0.86), equal Recall@10 (0.88), and lower chunk MRR (0.666 vs 0.703).",
+    "Paper-level scores are close; test more real questions before making another retrieval change.",
+    "Ollama was not available during this check, so generated answers were not tested.",
+    "BGE-base is a separate future comparison."
+  ]
+}
